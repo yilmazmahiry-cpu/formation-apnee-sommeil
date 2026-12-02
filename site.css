@@ -56,8 +56,10 @@
     display:grid;place-items:center;box-shadow:0 6px 16px rgba(26,74,122,.32);
   }
   .logo .mark svg{width:19px;height:19px}
-  .nav-links{display:flex;align-items:center;gap:34px}
-  .nav-links a{font-size:.95rem;font-weight:500;color:var(--soft);transition:color .2s}
+  .nav-links{display:flex;align-items:center;gap:20px}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--soft);transition:color .2s;white-space:nowrap}
+  .nav-links ~ .btn{font-size:.9rem;padding:12px 17px;flex-shrink:0}
+  .logo{flex-shrink:0}
   .nav-links a:hover{color:var(--blue)}
   .nav-links a.active{color:var(--blue);font-weight:700}
   .nav-links .nav-cta-mobile{display:none;color:#fff}
@@ -473,8 +475,13 @@
     section.block{padding:74px 0}
     .visual-panel{margin-top:20px}
 
-    .nav-toggle{display:flex}
-    header .nav>.btn-primary,header .nav>.nav-learner-desktop{display:none}
+    header .nav>.btn-primary{display:none}
+  }
+
+  /* menu replié (bouton ☰) : en dessous de 1140 px le menu complet ne tient plus sur une ligne */
+  @media(max-width:1139px){
+    .nav-toggle{display:flex;position:relative;z-index:101}
+    header .nav>.nav-learner-desktop{display:none}
     .nav-links{
       display:flex;flex-direction:column;align-items:stretch;gap:0;
       position:fixed;top:0;right:0;bottom:0;width:min(320px,84vw);
@@ -488,6 +495,11 @@
     .nav-links a{font-size:1.05rem;padding:16px 0;border-bottom:1px solid var(--line);width:100%}
     .nav-links .nav-cta-mobile{display:inline-flex;justify-content:center;width:100%;margin-top:22px}
     .nav-links .nav-learner-mobile{display:inline-flex;justify-content:center;width:100%;margin-top:10px}
+  }
+  /* entre les deux : le bouton d'inscription reste visible à côté du ☰ */
+  @media(min-width:921px) and (max-width:1139px){
+    .nav-links ~ .btn-primary{margin-left:auto;margin-right:14px}
+    .nav-links .nav-cta-mobile{display:none}
   }
 
   @media(max-width:560px){
