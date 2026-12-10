@@ -486,12 +486,12 @@
       display:flex;flex-direction:column;align-items:stretch;gap:0;
       position:fixed;top:0;right:0;bottom:0;width:min(320px,84vw);
       height:100vh;height:100dvh;
-      background:#fff;padding:100px 30px 30px;overflow-y:auto;
+      background:#fff;padding:100px 30px 30px;overflow-y:auto;visibility:hidden;
       -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-      box-shadow:-10px 0 40px rgba(10,35,66,.18);
-      transform:translateX(100%);transition:transform .35s ease;z-index:99;
+      transform:translateX(100%);transition:transform .35s ease,visibility .35s;z-index:99;
     }
-    .nav-links.open{transform:translateX(0)}
+    .nav-links.open{transform:translateX(0);visibility:visible}
+    .nav-links.open{box-shadow:-10px 0 40px rgba(10,35,66,.18)}
     .nav-links a{font-size:1.05rem;padding:16px 0;border-bottom:1px solid var(--line);width:100%}
     .nav-links .nav-cta-mobile{display:inline-flex;justify-content:center;width:100%;margin-top:22px}
     .nav-links .nav-learner-mobile{display:inline-flex;justify-content:center;width:100%;margin-top:10px}
@@ -510,4 +510,46 @@
     .vstat{flex-direction:column;gap:18px}
     .vstat div .n{white-space:normal}
     .price-amount{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+
+  /* ---------- Haut de l'accueil : prix et rappel express ---------- */
+  .hero{padding:132px 0 84px}
+  .hero-haut{gap:56px}
+  .hero-haut h1{font-size:clamp(2.2rem,4.3vw,3.5rem);margin:18px 0 18px}
+  .hero-prix{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .hero-prix strong{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--navy)}
+  .hero-prix span{background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:700;color:var(--navy)}
+  .hero-haut .hero-cta{margin-top:18px}
+  .hero-bas{margin-top:60px;align-items:start}
+  .hero-bas .hero-urgency{margin-top:0}
+
+  .rx{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-lg)}
+  .rx-accueil{border-top:4px solid var(--gold)}
+  .rx h2{font-size:1.6rem}
+  .rx-sous{color:var(--soft);font-size:.9rem;margin:6px 0 18px}
+  .rx-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rx-duo>div{min-width:0}
+  .rx .field{margin-bottom:13px}
+  .rx .field input{min-height:50px}
+  .rx .field input.rx-faux{border-color:#C0563A;background:#FDF4F1}
+  .rx .btn{width:100%;justify-content:center;min-height:54px;font-size:1.02rem;white-space:normal;text-align:center}
+  .rx .btn:disabled{opacity:.7;cursor:progress;transform:none}
+  .rx-note{font-size:.78rem;color:var(--soft);margin-top:11px;text-align:center;line-height:1.5}
+  .rx-note a{text-decoration:underline}
+  .rx-erreur{color:#A8452D;font-size:.9rem;font-weight:700;margin:0 0 11px}
+  .rx-ok{display:none;text-align:center;padding:26px 0}
+  .rx-ok p{color:var(--soft);margin:10px 0 18px}
+  .rx.envoye .rx-saisie,.envoye .rx-saisie{display:none}
+  .rx.envoye .rx-ok,.envoye .rx-ok{display:block}
+  /* 16 px : en dessous, l'iPhone agrandit la page dès qu'on touche un champ */
+  .field input,.field select,.field textarea{font-size:16px}
+
+  @media(max-width:920px){
+    .hero{padding:104px 0 56px}
+    .hero-haut{gap:30px}
+    .hero-haut h1{font-size:2.15rem;margin:14px 0}
+    .hero-haut p.lead{font-size:1.03rem}
+    .hero-haut .hero-cta .btn{flex:1 1 100%;justify-content:center;min-height:52px}
+    .hero-bas{margin-top:34px;gap:26px}
+    .rx-accueil{padding:22px 18px}
   }

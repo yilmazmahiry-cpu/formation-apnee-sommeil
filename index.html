@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -135,21 +135,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg class="breath" viewBox="0 0 1440 240" preserveAspectRatio="none">
     <path d="M0,120 Q120,120 180,120 T320,120 Q360,40 400,120 T480,120 Q520,200 560,120 T700,120 Q760,120 1440,120"/>
   </svg>
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid hero-haut">
     <div>
-      <span class="eyebrow reveal">Formation certifiante · Agréée DPC · Professionnels de santé</span>
-      <h1 class="reveal" data-d="1">Diagnostiquez, prescrivez et suivez l'apnée du sommeil <em>en toute autonomie</em>.</h1>
-      <p class="lead reveal" data-d="2">Une formation certifiante de 44 heures, 100&nbsp;% en ligne, pour prendre en charge vous-même la PPC et l'orthèse d'avancée mandibulaire — <strong>sans adresser systématiquement vos patients au pneumologue</strong>.</p>
-      <div class="hero-urgency reveal" data-d="2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        <p><strong>Vous le savez déjà :</strong> un rendez-vous en centre du sommeil, c'est souvent plusieurs mois d'attente pour votre patient. Une fois formé, c'est vous qui dépistez, diagnostiquez et traitez — sans ce délai.</p>
-      </div>
-      <div class="hero-cta reveal" data-d="3">
+      <span class="eyebrow">Formation certifiante · Agréée DPC · Professionnels de santé</span>
+      <h1>Diagnostiquez, prescrivez et suivez l'apnée du sommeil <em>en toute autonomie</em>.</h1>
+      <p class="lead">Une formation certifiante de 44 heures, 100&nbsp;% en ligne, pour prendre en charge vous-même la PPC et l'orthèse d'avancée mandibulaire — <strong>sans adresser systématiquement vos patients au pneumologue</strong>.</p>
+      <p class="hero-prix"><strong>1 500 € TTC</strong><span>Facilités de paiement</span></p>
+      <div class="hero-cta">
         <a href="https://buy.stripe.com/00w6oGfQMgUlgfi63p4ow00" target="_blank" rel="noopener" class="btn btn-primary">
           S'inscrire à la formation
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="contact" class="btn btn-ghost">Demander des informations</a>
+        <a href="#rappel" class="btn btn-ghost">Être rappelé</a>
+      </div>
+    </div>
+
+    <div class="rx rx-accueil" id="rappel">
+      <form id="form-rappel" novalidate>
+        <div class="rx-saisie">
+          <h2>On vous rappelle</h2>
+          <p class="rx-sous">Dans l'heure aux horaires d'ouverture · sans engagement</p>
+          <div class="rx-duo">
+            <div class="field"><label for="r-prenom">Prénom</label><input type="text" id="r-prenom" name="prenom" autocomplete="given-name" autocapitalize="words" required></div>
+            <div class="field"><label for="r-nom">Nom</label><input type="text" id="r-nom" name="nom" autocomplete="family-name" autocapitalize="words" required></div>
+          </div>
+          <div class="field"><label for="r-tel">Téléphone</label><input type="tel" id="r-tel" name="telephone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required></div>
+          <div class="field"><label for="r-email">E-mail</label><input type="email" id="r-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="vous@exemple.fr" required></div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="rx-erreur" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary">Être rappelé</button>
+          <p class="rx-note">Vos coordonnées servent à vous recontacter au sujet de la formation. <a href="confidentialite">Confidentialité</a></p>
+        </div>
+        <div class="rx-ok" role="status" aria-live="polite">
+          <h2 class="rx-merci">Merci, c'est noté !</h2>
+          <p>Nous vous appelons dans l'heure aux horaires d'ouverture. Vous êtes pressé ?</p>
+          <a class="btn btn-primary" href="tel:+33189480454">Appeler le 01 89 48 04 54</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap hero-grid hero-bas">
+    <div>
+      <div class="hero-urgency reveal" data-d="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <p><strong>Vous le savez déjà :</strong> un rendez-vous en centre du sommeil, c'est souvent plusieurs mois d'attente pour votre patient. Une fois formé, c'est vous qui dépistez, diagnostiquez et traitez — sans ce délai.</p>
       </div>
       <div class="hero-chips reveal" data-d="4">
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100&nbsp;% en ligne, à votre rythme</span>
@@ -157,7 +187,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Certifié Qualiopi &amp; agréé DPC</span>
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Accès immédiat après paiement</span>
         <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Accès à vie</span>
-        <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Paiement en plusieurs fois sans frais</span>
+        <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Facilités de paiement</span>
       </div>
     </div>
     <div class="hero-visual reveal" data-d="2">
@@ -166,7 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="mockup-dot" style="background:#ED6A5E"></span>
           <span class="mockup-dot" style="background:#F4BF4F"></span>
           <span class="mockup-dot" style="background:#61C454"></span>
-          <span class="mockup-url">app.somnea-formation.fr</span>
+          <span class="mockup-url">espace.formationsahos.fr</span>
         </div>
         <div class="mockup-screen">
           <div class="mockup-sidebar">
@@ -566,7 +596,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="eyebrow">Formation certifiante</span>
         <h3>Apnée du sommeil · 44 heures</h3>
         <div class="price-amount"><span class="a">1 500 €</span><span class="p">TTC · déductible au titre de la formation professionnelle</span></div>
-        <div class="price-split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg> Paiement en plusieurs fois sans frais disponible (Klarna)</div>
+        <div class="price-split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg> Facilités de paiement disponibles</div>
       </div>
       <div class="price-body">
         <ul>
@@ -766,6 +796,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 </script>
 <script src="meta-pixel.js"></script>
+<script src="formulaires.js?v=1"></script>
+<script src="barre.js?v=1" defer></script>
 <script>
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(l){
     l.addEventListener('click',function(){ if(window.somneaTrack) window.somneaTrack('InitiateCheckout',{value:1500,currency:'EUR',content_name:'Formation SAHOS 44h'}); });
