@@ -1,4 +1,4 @@
-/* Rappel express en haut de l'accueil.
+/* Formulaires de rappel de l'accueil (haut et milieu de page).
  * Chaque envoi part vers le tableau de suivi (lead.php) ET par e-mail (Web3Forms).
  * lead.php exige : prénom, nom, e-mail et téléphone. */
 (function () {
@@ -70,8 +70,7 @@
   function liberer(btn) { btn.disabled = false; if (btn.dataset.libelle) btn.innerHTML = btn.dataset.libelle; }
 
   /* ---------- Rappel express (accueil) ---------- */
-  var rappel = document.getElementById('form-rappel');
-  if (rappel) rappel.addEventListener('submit', function (e) {
+  function brancher(rappel) { rappel.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!verifier(rappel)) return;
     var btn = rappel.querySelector('button[type=submit]'), q = campagne(), consent = accordPub();
@@ -82,12 +81,12 @@
     occuper(btn, 'Envoi en cours…');
     envoyer({
       prenom: prenom, nom: nom, email: valeur(rappel, 'email'), telephone: valeur(rappel, 'telephone'),
-      spe: 'general', source: crm ? crm.channel + '_rappel' : 'accueil_rappel',
+      spe: 'general', source: crm ? crm.channel + '_rappel' : (rappel.dataset.source || 'accueil_rappel'),
       utm_campaign: crm && crm.campaign ? crm.campaign : (q.get('utm_campaign') || ''), utm_content: q.get('utm_content') || '',
       consent_ads: consent, event_id: crm ? '' : evenement,
       fbp: consent ? cookie('_fbp') : '', fbc: consent ? cookie('_fbc') : '', botcheck: robot
     }, {
-      subject: '🔔 Demande de RAPPEL (accueil) — ' + prenom + ' ' + nom,
+      subject: '🔔 Demande de RAPPEL (' + (rappel.dataset.sujet || 'accueil') + ') — ' + prenom + ' ' + nom,
       from_name: prenom + ' ' + nom, botcheck: robot,
       prenom: prenom, nom: nom, telephone: valeur(rappel, 'telephone'), email: valeur(rappel, 'email'),
       source: 'Accueil du site' + (q.get('utm_source') ? ' · ' + q.get('utm_source') : '')
@@ -99,5 +98,6 @@
       rappel.querySelector('.rx-merci').textContent = 'Merci ' + prenom + ', c\'est noté !';
       rappel.classList.add('envoye');
     });
-  });
+  }); }
+  [].forEach.call(document.querySelectorAll('form.rx-form'), brancher);
 })();

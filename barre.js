@@ -47,7 +47,7 @@
     entrees.forEach(function (x) { if (x.isIntersecting) devant.add(x.target); else devant.delete(x.target); });
     actualiser();
   });
-  [].forEach.call(document.querySelectorAll('#rappel, .form, footer, .footer-cta'), function (el) { oeil.observe(el); });
+  [].forEach.call(document.querySelectorAll('#rappel, .rx, .form, footer, .footer-cta'), function (el) { oeil.observe(el); });
 
   window.addEventListener('scroll', actualiser, { passive: true });
   document.addEventListener('focusin', function (e) { saisie = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName); actualiser(); });
