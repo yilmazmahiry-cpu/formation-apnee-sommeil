@@ -28,6 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="site.css?v=10">
 <link rel="stylesheet" href="programme.css?v=3">
 <link rel="stylesheet" href="consent.css">
+<link rel="stylesheet" href="telephone.css?v=1" media="(max-width:760px)">
 </head>
 <body class="page-prog">
 <!-- Google Tag Manager (noscript) -->
@@ -317,7 +318,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="footer-cta">
   <div class="wrap footer-cta-inner">
     <span class="eyebrow">C'est parti</span>
-    <h2>Prêt à commencer ?</h2>
+    <h2>Prêt à commencer&nbsp;?</h2>
     <p>Accès immédiat après paiement, à votre rythme.</p>
     <a href="tarif" class="btn btn-white">Voir le tarif et s'inscrire</a>
     <a href="tel:+33189480454" style="color:rgba(255,255,255,.85);font-size:.88rem;text-decoration:underline">ou appelez directement le 01 89 48 04 54</a>
@@ -355,6 +356,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+  // sur téléphone, les huit modules se voient d'un coup d'œil : le premier reste fermé
+  if (window.matchMedia('(max-width:760px)').matches && location.hash !== '#module-1') document.getElementById('module-1').open = false;
   const header=document.getElementById('header');
   window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30));
 
