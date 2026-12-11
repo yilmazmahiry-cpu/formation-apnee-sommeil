@@ -1,25 +1,30 @@
 /* Statistiques de visites Somnéa — sans cookie, sans stockage dans le navigateur.
- * Envoie à l'admin de suivi (admin.formationsahos.fr) :
+ * Envoie au CRM (crm.formationsahos.fr/hit) et, jusqu'à sa suppression, à l'ancien admin de suivi :
  *   - une page vue à l'arrivée sur la page ;
  *   - le temps réellement passé sur la page (onglet visible) quand le visiteur la quitte.
- * Aucune donnée personnelle : l'admin ne conserve ni l'adresse IP ni d'identifiant durable (voir hit.php).
+ * Aucune donnée personnelle : ni l'adresse IP ni un identifiant durable ne sont conservés.
  * À inclure sur chaque page :  <script src="stats.js" defer></script>
  */
 (function () {
   'use strict';
   var URL_ADMIN = 'https://admin.formationsahos.fr/hit.php';
+  var URL_CRM = 'https://crm.formationsahos.fr/hit';
   try {
     if (navigator.webdriver) return;                       // navigateurs automatisés
 
-    function send(data) {
-      var body = JSON.stringify(data);
+    function post(url, body) {
       try {
-        if (navigator.sendBeacon && navigator.sendBeacon(URL_ADMIN, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+        if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
       } catch (e) { /* on tente fetch */ }
       try {
-        fetch(URL_ADMIN, { method: 'POST', body: body, keepalive: true, mode: 'cors',
+        fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(function () {});
       } catch (e) { /* jamais bloquant */ }
+    }
+    function send(data) {
+      var body = JSON.stringify(data);
+      post(URL_CRM, body);
+      post(URL_ADMIN, body);
     }
 
     // Identifiant de cette page vue, gardé en mémoire uniquement (perdu à la fermeture de la page)
