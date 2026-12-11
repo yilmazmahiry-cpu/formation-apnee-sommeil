@@ -1,0 +1,161 @@
+/* Réglages réservés au téléphone.
+ * Chargée après les autres styles, avec media="(max-width:760px)" : l'ordinateur n'est pas touché. */
+
+/* ---------- Partout ---------- */
+.reveal{opacity:1;transform:none;transition:none}          /* rien n'apparaît en fondu : pas de zones blanches */
+.eyebrow{font-size:.76rem;letter-spacing:.09em}
+section.block,.part{padding-top:44px;padding-bottom:44px}
+.sec-head{margin-bottom:24px;margin-left:0;margin-right:0;text-align:left}  /* plus facile à lire que centré */
+.sec-head.center{text-align:left}
+.sec-head h2{font-size:1.72rem;line-height:1.2;margin-top:10px;margin-bottom:10px}
+.sec-head p{font-size:1rem;margin-left:0}
+header .logo{min-height:44px}
+
+/* pied de page : des liens faciles à toucher */
+footer{padding-top:34px;padding-bottom:26px}
+.foot-grid{gap:14px}
+.foot-links{column-gap:4px;row-gap:0}
+footer .foot-links a{display:inline-block;padding:11px 10px;font-size:.92rem}
+.foot-legal-links{column-gap:2px;row-gap:0}
+footer .foot-legal-links a{display:inline-block;padding:10px 9px;opacity:1}
+.foot-copy{margin-top:12px;padding-top:16px}
+.footer-cta{padding:44px 0}
+.footer-cta .btn{width:100%;max-width:340px;justify-content:center;min-height:52px}
+.footer-cta a:not(.btn){display:inline-block;padding:11px 6px}
+
+/* questions fréquentes */
+.faq-item{margin-bottom:10px}
+.faq-q{padding:16px 18px;font-size:.98rem;gap:12px}
+.faq-a p{padding:0 18px 18px}
+
+/* chiffres en deux colonnes */
+.trust .wrap{grid-template-columns:1fr 1fr}
+.trust-item{padding:14px 8px;border-left:none}
+.trust-item:nth-child(2){border-top:none}
+.trust-item:nth-child(even){border-left:1px solid var(--line)}
+.trust-item .num{font-size:1.6rem}
+.trust-item .lbl{margin-top:5px;font-size:.84rem;line-height:1.4}
+
+/* pathologie : les trois chiffres côte à côte */
+.visual-panel{padding:24px 20px;margin-top:8px}
+.visual-panel h3{font-size:1.4rem;margin:12px 0 10px}
+.vstat{flex-direction:row;gap:10px;margin-top:20px}
+.vstat div .n{font-size:1.2rem;white-space:nowrap}
+.vstat div .l{font-size:.76rem}
+.vstat-source{margin-top:12px}
+
+/* tableau de rentabilité : plus de mots coupés sur trois lignes */
+.renta-table,.renta-table tbody{display:block;width:100%}
+.renta-table tr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+.renta-table tr:first-child{border-top:none}
+.renta-table td{display:block;padding:0;border:0;font-size:.96rem}
+.renta-table .rt-val{flex-shrink:0}
+.renta-table tr.rt-result,.renta-table tr.rt-bonus{flex-direction:column;align-items:flex-start;gap:2px}
+.renta-table tr.rt-result{background:var(--navy)}
+.renta-table tr.rt-result td{background:none}
+.renta-table tr.rt-bonus{background:rgba(198,161,91,.14)}
+.renta-table tr.rt-bonus td,.renta-table tr.rt-bonus .rt-val{background:none;color:#765a1f}
+
+/* carte du tarif */
+.price-top,.price-body{padding:22px 18px}
+.price-body li{padding:7px 0}
+
+/* garanties : icône à gauche, texte à droite */
+.guar-grid{gap:10px}
+.guar-card{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-content:start;padding:16px;text-align:left}
+.guar-card>*{grid-column:2}
+.guar-ico{grid-column:1;grid-row:1/span 2;width:40px;height:40px;margin:0}
+
+.why-grid{gap:10px}
+.why-card{padding:18px}
+
+/* ---------- Accueil ---------- */
+.breath,.hero .eyebrow::before{display:none}                /* le trait décoratif traversait le surtitre */
+.page-accueil .hero{padding:94px 0 28px}
+.page-accueil .hero .eyebrow{font-size:.72rem;line-height:1.5}
+.page-accueil .dv-offre{display:none}                       /* le tarif complet est plus bas, et le bouton suit en bas d'écran */
+.page-accueil .dv-chemin{margin-bottom:22px}
+.page-accueil .dv-liens{text-align:left;font-size:.9rem;line-height:2}
+.page-accueil #pourqui .card{padding:14px}
+.page-accueil #pourqui .card-tag{display:none}
+.page-accueil .tl-item{padding-bottom:8px}
+.page-accueil .tl-content{padding:6px 14px}
+.page-accueil .tl-content summary{min-height:44px}
+.page-accueil .pli-fin>summary{font-size:.94rem;padding:14px 16px}
+
+/* avis : on les fait glisser du doigt, ils ne défilent plus tout seuls */
+.marquee-wrap::before{display:none}
+.marquee-wrap::after{content:'Faites glisser pour lire les autres avis  →';display:block;position:static;width:auto;background:none;padding:10px 24px 0;text-align:right;font-size:.82rem;color:var(--soft)}
+.marquee-track{width:auto;animation:none;overflow-x:auto;gap:12px;padding:0 24px 4px;scroll-snap-type:x mandatory;scroll-padding-left:24px;overscroll-behavior-x:contain;scrollbar-width:none}
+.marquee-track::-webkit-scrollbar{display:none}
+.marquee-track .mq-card{width:82vw;max-width:340px;padding:20px;scroll-snap-align:start}
+.marquee-track .mq-card[aria-hidden]{display:none}          /* copies qui servaient au défilement automatique */
+.marquee-track .mq-card p{font-style:normal;font-size:.97rem}
+
+/* ---------- Page Avis ---------- */
+.avis-grid{gap:12px}
+.avis-card{padding:20px}
+.avis-card .stars{margin-bottom:8px}
+.avis-card p{font-style:normal;font-size:.98rem;margin-bottom:14px}
+
+/* ---------- Page Programme ---------- */
+.page-prog .ph{padding:94px 0 24px}
+.page-prog .axes,.page-prog .detail,.page-prog .savoir{padding:36px 0}
+.page-prog .evalu{padding:36px 0 16px}
+.page-prog .axes-grille{gap:10px}
+.page-prog .axes-grille article{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-content:start;padding:16px}
+.page-prog .axes-grille article>*{grid-column:2;justify-self:start}
+.page-prog .axes-grille b{grid-column:1;grid-row:1/span 3;font-size:1.25rem}
+.page-prog .axes-grille h3{margin:0 0 4px}
+.page-prog .axes-grille span{margin-top:8px}
+.page-prog .duree a{flex:1 1 0!important;display:flex;flex-direction:column;justify-content:center;min-height:46px}
+.page-prog .mod summary{padding:14px}
+.page-prog .mod-titre>span{display:none}                    /* la catégorie répète le titre */
+.page-prog .mod-h{margin-top:2px}
+.page-prog .mod-liens a{display:inline-block;padding:7px 0}
+.page-prog .savoir-grille{gap:16px}
+.page-prog .savoir-grille article{padding-top:12px}
+.page-prog .savoir-grille h3{font-size:1.1rem;margin-bottom:4px}
+.page-prog .savoir-grille li{padding:3px 0 3px 22px;font-size:.93rem;line-height:1.5}
+.page-prog .savoir-grille li::before{top:7px}
+.page-prog .evalu .sec-head{text-align:left}
+.page-prog .evalu-grille{gap:10px}
+.page-prog .evalu-grille article{padding:14px 16px;text-align:left}
+.page-prog section.block.dpc{padding:36px 0}
+
+/* ---------- Page Contact ---------- */
+.form-callback{display:none}                                /* redisait « être rappelé » au-dessus du formulaire */
+.form-row{row-gap:0}
+.form-row:has(#f-prenom){grid-template-columns:1fr 1fr;column-gap:10px}
+.form .field{margin-bottom:13px}
+
+/* ---------- Guides ---------- */
+.hero.doc{padding:94px 0 20px}
+.hero.doc .hero-chips{display:none}
+.hero.doc h1{font-size:1.85rem;margin:12px 0}
+.hero.doc p.lead{font-size:1rem}
+.hero.doc .hero-cta{margin-top:18px;gap:10px}
+.hero.doc .hero-cta .btn{flex:1 1 100%;justify-content:center}
+.toc li{margin-bottom:0}
+.toc a{display:block;padding:9px 0}
+.offer .actions{gap:10px}
+.offer .actions .btn{flex:1 1 100%;justify-content:center}
+
+/* ---------- Polysomnographie ---------- */
+.skills{gap:4px}
+.skill{padding:7px 0;border:0;background:none;border-radius:0;font-size:.96rem}
+.hypno-card{overflow-x:auto}
+.hypno-card svg{min-width:540px}                            /* assez grand pour être lu, en faisant glisser */
+
+/* ---------- Finitions ---------- */
+/* le premier bloc passe sous la barre du haut : on lui laisse la place */
+header ~ section.block:first-of-type{padding-top:94px}
+/* zones à toucher */
+.tout{padding:12px 0}
+.dv-voir{display:inline-block;padding:9px 0}
+.prose li a{display:inline-block;padding:5px 0}
+footer a:not(.logo):not(.btn){display:inline-block;padding:9px 8px}
+footer .foot-links{column-gap:2px}
+footer .foot-links a{padding:9px 8px;font-size:.88rem}
+footer .logo{min-height:44px}
+.renta-table tr.rt-bonus td{font-size:.92rem}
