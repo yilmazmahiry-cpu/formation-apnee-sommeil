@@ -379,6 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="toast" id="toast"></div>
 
 <script src="meta-pixel.js"></script>
+<script src="crm.js"></script>
 <script>
 (function(){
   'use strict';
@@ -489,8 +490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
 
     /* Copie du lead dans l'admin de suivi Bansō — n'empêche pas l'envoi de l'e-mail si l'admin est indisponible */
-    try{
-      fetch(ADMIN_LEAD_URL,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({
+    var fiche={
         prenom:prenom,nom:nom,email:email,telephone:tel,
         profession:v('f-profession'),mode_exercice:v('f-statut'),message:v('f-message'),
         spe:cfg?spe:'general',source:window.somneaCrm?(window.somneaCrm.channel+'_landing'):'landing_meta',
@@ -499,7 +499,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         consent_ads:consent,event_id:eventId,
         fbp:consent?cookie('_fbp'):'',fbc:consent?cookie('_fbc'):'',
         botcheck:document.getElementById('f-botcheck').checked
-      })}).catch(function(){});
+      };
+    if(window.somneaVersCrm)window.somneaVersCrm(fiche);
+    try{
+      fetch(ADMIN_LEAD_URL,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(fiche)}).catch(function(){});
     }catch(err){}
 
     fetch('https://api.web3forms.com/submit',{

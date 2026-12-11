@@ -1,5 +1,5 @@
 /* Formulaires de rappel de l'accueil (haut et milieu de page).
- * Chaque envoi part vers le tableau de suivi (lead.php) ET par e-mail (Web3Forms).
+ * Chaque envoi part vers le CRM (crm.js), le tableau de suivi (lead.php) ET par e-mail (Web3Forms).
  * lead.php exige : prénom, nom, e-mail et téléphone. */
 (function () {
   'use strict';
@@ -57,13 +57,14 @@
       method: 'POST', mode: 'cors', keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(fiche)
     }).then(function (r) { return r.ok; });
+    var c = window.somneaVersCrm ? window.somneaVersCrm(fiche) : Promise.resolve(false);
     courriel.access_key = CLE_MAIL;
     var b = fetch(MAIL, {
       method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(courriel)
     }).then(function (r) { return r.json(); }).then(function (d) { return !!d.success; });
-    return Promise.all([a, b].map(function (p) { return p.catch(function () { return false; }); }))
-      .then(function (res) { return res[0] || res[1]; });
+    return Promise.all([a, b, c].map(function (p) { return p.catch(function () { return false; }); }))
+      .then(function (res) { return res[0] || res[1] || res[2]; });
   }
 
   function occuper(btn, texte) { btn.dataset.libelle = btn.dataset.libelle || btn.innerHTML; btn.disabled = true; btn.textContent = texte; }
@@ -82,7 +83,7 @@
     envoyer({
       prenom: prenom, nom: nom, email: valeur(rappel, 'email'), telephone: valeur(rappel, 'telephone'),
       spe: 'general', source: crm ? crm.channel + '_rappel' : (rappel.dataset.source || 'accueil_rappel'),
-      utm_campaign: crm && crm.campaign ? crm.campaign : (q.get('utm_campaign') || ''), utm_content: q.get('utm_content') || '',
+      utm_campaign: crm && crm.campaign ? crm.campaign : (q.get('utm_campaign') || ''), utm_content: q.get('utm_content') || '', utm_source: q.get('utm_source') || '',
       consent_ads: consent, event_id: crm ? '' : evenement,
       fbp: consent ? cookie('_fbp') : '', fbc: consent ? cookie('_fbc') : '', botcheck: robot
     }, {
